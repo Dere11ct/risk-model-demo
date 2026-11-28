@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Модель риска — офлайн-демо</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="risk.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="intro">
+      <span class="eyebrow">ОФЛАЙН · УЧЕБНЫЙ СЦЕНАРИЙ</span>
+      <h1>Оценка меры защиты</h1>
+      <p>Один риск за год: событие происходит с указанной вероятностью и наносит заданный ущерб. Изменяйте параметры, чтобы сравнить ожидаемый ущерб и затраты на защиту.</p>
+    </header>
+
+    <div class="layout">
+      <section class="card inputs" aria-labelledby="inputs-heading">
+        <div class="section-title"><span class="step">01</span><h2 id="inputs-heading">Параметры сценария</h2></div>
+        <form id="risk-form" novalidate>
+          <label for="prob">Вероятность события за год <span class="unit">%</span></label>
+          <input id="prob" name="prob" type="number" min="0" max="100" step="0.1" value="12" required>
+          <label for="loss">Ущерб при событии <span class="unit">₽</span></label>
+          <input id="loss" name="loss" type="number" min="0" max="1000000000" step="1000" value="420000" required>
+          <label for="effP">Снижение вероятности мерой <span class="unit">%</span></label>
+          <input id="effP" name="effP" type="number" min="0" max="100" step="0.1" value="35" required>
+          <label for="effD">Снижение ущерба мерой <span class="unit">%</span></label>
+          <input id="effD" name="effD" type="number" min="0" max="100" step="0.1" value="20" required>
+          <label for="cost">Годовая стоимость меры <span class="unit">₽</span></label>
+          <input id="cost" name="cost" type="number" min="0" max="1000000000" step="1000" value="18000" required>
+          <button type="submit">Рассчитать</button>
+          <p id="error" class="error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="card results" aria-labelledby="results-heading">
+        <div class="section-title"><span class="step">02</span><h2 id="results-heading">Результат за год</h2></div>
+        <div id="output" aria-live="polite">
+          <div class="hero-metric"><span>Чистый эффект меры</span><strong id="net">—</strong><small>Снижение ожидаемого ущерба минус стоимость</small></div>
+          <dl class="metrics">
+            <div><dt>До меры</dt><dd id="base">—</dd></div>
+            <div><dt>После меры</dt><dd id="residual">—</dd></div>
+            <div><dt>Снижение ущерба</dt><dd id="saving">—</dd></div>
+            <div><dt>ROSI</dt><dd id="rosi">—</dd></div>
+          </dl>
+          <p class="note">Модель показывает математическое ожидание, а не гарантию результата. ROSI не рассчитывается при нулевой стоимости меры.</p>
+        </div>
+      </section>
+    </div>
+    <footer>Все числа вымышлены. Данные остаются в браузере; запросы в сеть не выполняются.</footer>
+  </main>
+</body>
+</html>
