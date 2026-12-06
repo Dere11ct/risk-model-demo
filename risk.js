@@ -2,14 +2,29 @@
 
 // One annual loss scenario: damage D occurs with probability p, otherwise zero.
 // The calculation is the isolated pure function from an educational project.
+const RISK_FIELDS = {
+  prob: {name: 'Вероятность события', max: 100, unit: '%'},
+  loss: {name: 'Ущерб при событии', max: 1e9, unit: '₽'},
+  effP: {name: 'Снижение вероятности мерой', max: 100, unit: '%'},
+  effD: {name: 'Снижение ущерба мерой', max: 100, unit: '%'},
+  cost: {name: 'Годовая стоимость меры', max: 1e9, unit: '₽'},
+};
+
+function fail(key, message) {
+  const error = new Error(message);
+  error.field = key;
+  return error;
+}
+
 function calculate(r) {
-  for (const key of ['prob', 'loss', 'effP', 'effD', 'cost']) {
-    if (typeof r[key] !== 'number' || !Number.isFinite(r[key]) || r[key] < 0)
-      throw new Error('Значения должны быть конечными неотрицательными числами');
+  for (const key of Object.keys(RISK_FIELDS)) {
+    const {name, max, unit} = RISK_FIELDS[key];
+    const range = `от 0 до ${max.toLocaleString('ru-RU')} ${unit}`;
+    if (typeof r[key] !== 'number' || !Number.isFinite(r[key]))
+      throw fail(key, `Поле «${name}» должно быть числом (${range})`);
+    if (r[key] < 0 || r[key] > max)
+      throw fail(key, `Поле «${name}»: допустимо значение ${range}`);
   }
-  if (r.prob > 100 || r.effP > 100 || r.effD > 100)
-    throw new Error('Вероятность и эффективность должны быть от 0 до 100%');
-  if (r.loss > 1e9 || r.cost > 1e9) throw new Error('Значение слишком велико');
   const p = r.prob / 100;
   const base = p * r.loss;
   const pAfter = p * (1 - r.effP / 100);
@@ -17,9 +32,7 @@ function calculate(r) {
   const residual = pAfter * dAfter;
   const saving = base - residual;
   const net = saving - r.cost;
-  const variance = p * (1-p) * r.loss ** 2;
-  return {base, pAfter, dAfter, residual, saving, net, variance,
-    sigma: Math.sqrt(variance),
+  return {base, pAfter, dAfter, residual, saving, net,
     rosi: r.cost === 0 ? null : net / r.cost * 100};
 }
 

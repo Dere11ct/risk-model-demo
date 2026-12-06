@@ -16,7 +16,7 @@ input:focus-visible,button:focus-visible{outline:3px solid #0369a1;outline-offse
 button{margin-top:15px;border:0;border-radius:10px;background:#0369a1;color:#fff;padding:13px 18px;font:inherit;font-weight:700;min-height:48px;cursor:pointer}
 button:hover{background:#07547d}.error{color:#a22121;margin:5px 0 0;font-weight:650}
 .hero-metric{padding:27px;border-radius:15px;background:#e5f4fb;display:flex;flex-direction:column;gap:9px}.hero-metric span{font-size:.98rem}.hero-metric strong{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.04em;line-height:1.1;overflow-wrap:anywhere}.hero-metric small{color:#486372;font-size:.88rem;line-height:1.45}
-.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}.metrics div{border:1px solid #d5e6ee;border-radius:12px;padding:16px}.metrics dt{font-size:.89rem;color:#486372}.metrics dd{font-size:1.28rem;font-weight:750;margin:8px 0 0;overflow-wrap:anywhere}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}.metrics div{border:1px solid #d5e6ee;border-radius:12px;padding:16px}.metrics dt{font-size:.89rem;color:#486372}.hint{display:block;font-size:.8rem;margin-top:2px}.verdict{font-size:1rem}.metrics dd{font-size:1.28rem;font-weight:750;margin:8px 0 0;overflow-wrap:anywhere}
 .note{line-height:1.55;color:#4b6574;font-size:.9rem;margin:0}footer{padding-top:26px;font-size:.85rem;color:#536b77}
 @media(max-width:780px){.shell{padding:30px 16px 20px}.layout{grid-template-columns:1fr}.card{padding:22px}.metrics{gap:10px}}
 @media(max-width:400px){.metrics{grid-template-columns:1fr}}

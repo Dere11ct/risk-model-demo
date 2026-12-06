@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <title>Модель риска — офлайн-демо</title>
   <link rel="stylesheet" href="style.css">
   <script src="risk.js" defer></script>
@@ -39,12 +40,12 @@
       <section class="card results" aria-labelledby="results-heading">
         <div class="section-title"><span class="step">02</span><h2 id="results-heading">Результат за год</h2></div>
         <div id="output" aria-live="polite">
-          <div class="hero-metric"><span>Чистый эффект меры</span><strong id="net">—</strong><small>Снижение ожидаемого ущерба минус стоимость</small></div>
+          <div class="hero-metric"><span>Чистый эффект меры</span><strong id="net">—</strong><small>Снижение ожидаемого ущерба минус стоимость</small><b id="verdict" class="verdict"></b></div>
           <dl class="metrics">
             <div><dt>До меры</dt><dd id="base">—</dd></div>
             <div><dt>После меры</dt><dd id="residual">—</dd></div>
-            <div><dt>Снижение ущерба</dt><dd id="saving">—</dd></div>
-            <div><dt>ROSI</dt><dd id="rosi">—</dd></div>
+            <div><dt>Ожидаемая экономия</dt><dd id="saving">—</dd></div>
+            <div><dt>ROSI <span class="hint">возврат инвестиций в защиту</span></dt><dd id="rosi">—</dd></div>
           </dl>
           <p class="note">Модель показывает математическое ожидание, а не гарантию результата. ROSI не рассчитывается при нулевой стоимости меры.</p>
         </div>
